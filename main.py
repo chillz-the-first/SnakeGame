@@ -24,6 +24,9 @@ while game_is_on:
     time.sleep(0.1) #Add 0.1-second delay for each update
     snake.move_forward()
 
+    #Detect collision with food
+    if snake.head.distance(food) < 15: #Checks if snake head is 15 px or less away from the food
+        food.refresh()
 
 
 
