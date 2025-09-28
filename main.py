@@ -2,6 +2,7 @@ import time
 from turtle import Screen
 from food import Food
 from snake import Snake
+from scoreboard import Scoreboard
 
 screen = Screen()
 screen.setup(width=600, height=600)
@@ -11,6 +12,7 @@ screen.tracer(0) #Stops screen from auto-refresh
 
 snake = Snake()
 food = Food()
+score = Scoreboard()
 
 screen.listen() #listen to keystrokes
 screen.onkey(snake.up, "Up")
@@ -27,6 +29,8 @@ while game_is_on:
     #Detect collision with food
     if snake.head.distance(food) < 15: #Checks if snake head is 15 px or less away from the food
         food.refresh()
+        score.increase_score()
+
 
 
 
