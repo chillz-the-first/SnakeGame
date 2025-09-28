@@ -13,5 +13,5 @@ class Food(Turtle):
 
     def refresh(self):
         randomX = random.randint(-280, 280)
-        randomY = random.randint(-280, 280)
+        randomY = random.randint(-280, 265)
         self.goto(randomX, randomY)

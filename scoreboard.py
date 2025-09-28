@@ -6,7 +6,7 @@ class Scoreboard(Turtle):
         self.penup()
         self.color("white")
         self.score = 0
-        self.goto(0, 275)
+        self.goto(0, 280)
         # self.pendown()
         self.hideturtle()
         self.display_score()
@@ -17,4 +17,8 @@ class Scoreboard(Turtle):
 
     def display_score(self):
         self.clear()
-        self.write(f"Score: {self.score}", align="center", font=("Arial", 16, "normal"))
+        self.write(f"Score: {self.score}", align="center", font=("Courier", 16, "normal"))
+
+    def game_over(self):
+        self.goto(0, 0)
+        self.write(f"GAME OVER", align="center", font=("Courier", 16, "normal"))

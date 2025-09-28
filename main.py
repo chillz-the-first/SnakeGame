@@ -20,6 +20,18 @@ screen.onkey(snake.down, "Down")
 screen.onkey(snake.left, "Left")
 screen.onkey(snake.right, "Right")
 
+def food_collision():
+    if snake.head.distance(food) < 15: #Checks if snake head is 15 px or less away from the food
+        food.refresh()
+        score.increase_score()
+
+
+def wall_collision():
+    x = snake.head.xcor()
+    y = snake.head.ycor()
+    # return x > 280 or x < -280 or y > 260 or y < -260
+    return not (-280 <= x <= 280 and -280 <= y <= 280)
+
 game_is_on = True
 while game_is_on:
     screen.update() #Tells screen to update
@@ -27,13 +39,12 @@ while game_is_on:
     snake.move_forward()
 
     #Detect collision with food
-    if snake.head.distance(food) < 15: #Checks if snake head is 15 px or less away from the food
-        food.refresh()
-        score.increase_score()
+    food_collision()
 
-
-
-
+    #Detect collision with wall
+    if wall_collision():
+        game_is_on = False
+        score.game_over()
 
 
 screen.exitonclick()
