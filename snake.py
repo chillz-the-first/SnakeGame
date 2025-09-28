@@ -10,11 +10,19 @@ class Snake:
 
     def create_snake(self):
         for pos in STARTING_POSITIONS:
-            t = Turtle("square")
-            t.penup()
-            t.color("white")
-            t.goto(pos)
-            self.segments.append(t)
+            self.add_segment(pos)
+
+    def add_segment(self, position):
+        new_seg = Turtle("square")
+        new_seg.penup()
+        new_seg.color("white")
+        new_seg.goto(position)
+        self.segments.append(new_seg)
+
+    def extend(self):
+        #add new segment at the tail
+        self.add_segment(self.segments[-1].position()) #Passes position of last segment
+
 
     def move_forward(self):
         """
@@ -41,3 +49,4 @@ class Snake:
     def down(self):
         if self.head.heading() != 270 and self.head.heading() != 90:
             self.head.setheading(270)
+

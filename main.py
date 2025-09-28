@@ -24,13 +24,14 @@ def food_collision():
     if snake.head.distance(food) < 15: #Checks if snake head is 15 px or less away from the food
         food.refresh()
         score.increase_score()
+        snake.extend()
 
 
 def wall_collision():
     x = snake.head.xcor()
     y = snake.head.ycor()
     # return x > 280 or x < -280 or y > 260 or y < -260
-    return not (-280 <= x <= 280 and -280 <= y <= 280)
+    return not (-285 <= x <= 285 and -285 <= y <= 285)
 
 game_is_on = True
 while game_is_on:
@@ -45,6 +46,13 @@ while game_is_on:
     if wall_collision():
         game_is_on = False
         score.game_over()
+
+    #Detect collision with tail
+    for segment in snake.segments[1:]:
+        if snake.head.distance(segment) < 10:
+            game_is_on = False
+            score.game_over()
+
 
 
 screen.exitonclick()
