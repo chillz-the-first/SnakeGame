@@ -18,7 +18,7 @@ screen.onkey(snake.right, "Right")
 game_is_on = True
 while game_is_on:
     screen.update() #Tells screen to update
-    time.sleep(0.1) #Add 0.1-second delay after each segment moves
+    time.sleep(0.1) #Add 0.1-second delay for each update
     snake.move_forward()
 
 
