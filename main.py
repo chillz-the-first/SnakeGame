@@ -1,5 +1,6 @@
 import time
-from turtle import Turtle, Screen
+from turtle import Screen
+from food import Food
 from snake import Snake
 
 screen = Screen()
@@ -7,7 +8,9 @@ screen.setup(width=600, height=600)
 screen.bgcolor("black")
 screen.title("Snake Game")
 screen.tracer(0) #Stops screen from auto-refresh
+
 snake = Snake()
+food = Food()
 
 screen.listen() #listen to keystrokes
 screen.onkey(snake.up, "Up")
